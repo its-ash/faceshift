@@ -1,0 +1,29 @@
+Install FaceShift
+=================
+
+1. Drag FaceShift.app to the Applications folder.
+2. Open FaceShift from Applications.
+
+
+If macOS says "FaceShift is damaged" or "FaceShift cannot be opened"
+--------------------------------------------------------------------
+
+FaceShift is not from the App Store, so Gatekeeper can block it.
+Open Terminal, paste this command, and press Return:
+
+    xattr -cr /Applications/FaceShift.app
+
+Then open FaceShift again.
+
+
+Homebrew
+--------
+
+You can also install FaceShift with Homebrew. The cask runs the command above for you:
+
+    brew tap its-ash/tap
+    brew trust its-ash/tap
+    brew install --cask faceshift
+
+Website: https://tap.itsash.in/faceshift/
+Source:  https://github.com/its-ash/faceshift

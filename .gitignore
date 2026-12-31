@@ -1,0 +1,18 @@
+# Build artifacts
+/build/
+/.build/
+/target/
+/app/.build/
+/app/.swiftpm/
+/.swiftpm/
+
+# macOS / tooling
+.DS_Store
+.task-x/
+
+# Local ML weights and test media (downloaded to Application Support at runtime)
+*.onnx
+*.mlpackage
+*.mp4
+*.mov
+!assets/**

@@ -1,0 +1,58 @@
+[package]
+name = "faceshift-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Fast on-device face-swapping engine for macOS (ONNX Runtime + CoreML EP)"
+license = "MIT"
+
+[lib]
+name = "faceshift_engine"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "faceshift-cli"
+path = "src/bin/faceshift-cli.rs"
+
+[dependencies]
+ort = { version = "2.0.0-rc.15", features = ["coreml", "ndarray", "half"] }
+ndarray = "0.17"
+half = "2.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+sha2 = "0.10"
+hex = "0.4"
+ureq = { version = "3", features = ["native-tls"] }
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.release.build-override]
+strip = "none"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+too_many_lines = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+doc_markdown = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"

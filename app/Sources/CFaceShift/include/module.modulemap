@@ -1,0 +1,4 @@
+module CFaceShift {
+    header "faceshift.h"
+    export *
+}

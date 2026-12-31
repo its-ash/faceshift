@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <linearGradient id="seam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="205" fill="url(#bg)"/>
+  <rect x="84" y="84" width="856" height="856" rx="188" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="6"/>
+  <!-- Corner viewfinder brackets -->
+  <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="22" stroke-linecap="round" fill="none">
+    <path d="M210 310 V235 Q210 210 235 210 H310"/>
+    <path d="M814 310 V235 Q814 210 789 210 H714"/>
+    <path d="M210 714 V789 Q210 814 235 814 H310"/>
+    <path d="M814 714 V789 Q814 814 789 814 H714"/>
+  </g>
+  <!-- Left half face silhouette -->
+  <path d="M500 264 C370 264 306 364 306 492 C306 638 386 744 500 760 Z" fill="url(#leftFace)"/>
+  <!-- Right half shifted face silhouette -->
+  <path d="M524 264 C654 264 718 364 718 492 C718 638 638 744 524 760 Z" fill="url(#rightFace)"/>
+  <!-- Eyes -->
+  <circle cx="422" cy="472" r="28" fill="#1E1B4B"/>
+  <circle cx="602" cy="472" r="28" fill="#0F172A"/>
+  <!-- Smile arc -->
+  <path d="M430 612 Q512 668 594 612" fill="none" stroke="#1E1B4B" stroke-width="26" stroke-linecap="round"/>
+  <!-- Vertical swap seam + shift arrows -->
+  <rect x="506" y="192" width="12" height="640" rx="6" fill="url(#seam)"/>
+  <circle cx="512" cy="512" r="46" fill="#0F172A" stroke="#FFFFFF" stroke-width="10"/>
+  <path d="M490 502 L508 486 L508 498 H534 V506 H508 V518 Z" fill="#67E8F9"/>
+  <path d="M534 524 L516 540 L516 528 H490 V520 H516 V508 Z" fill="#FFFFFF"/>
+</svg>
